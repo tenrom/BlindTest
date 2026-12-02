@@ -30,7 +30,7 @@ function SubIndexMusic(){
 function Load(id){
     playerV.playsInline = true;
     playerV.source = {
-        src: `https://youtube-nocookie.com${id}`,
+        src: `https://youtube-nocookie.com/embed/${id}`,
         engine: {
             youtube: {
                 rel: 0,
@@ -94,7 +94,7 @@ playerV.autoplay = false
 playerV.controls = false
 playerV.playsInline = true;
 playerV.source = {
-    src: `https://youtube-nocookie.com${ytid}`,
+    src: `https://youtube-nocookie.com/embed/${ytid}`,
     engine: {
       youtube: {
         rel: 0,
