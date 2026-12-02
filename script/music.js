@@ -28,8 +28,20 @@ function SubIndexMusic(){
 }
 
 function Load(id){
-    playerV.src=`https://youtube-nocookie.com/watch?v=${id}`
-
+    playerV.playsInline = true;
+    playerV.source = {
+        src: `https://youtube-nocookie.com${id}`,
+        engine: {
+            youtube: {
+                rel: 0,
+                hl: 'fr',
+                fs: 0,
+                playsinline: 1,
+                origin: window.location.origin
+            }
+        }
+    };
+    
     playerV.addEventListener('loadedmetadata',()=>{
         playerV.engine.setVolume(100) 
     
@@ -80,14 +92,17 @@ window.playerV=playerV
 playerV.muted = false
 playerV.autoplay = false
 playerV.controls = false
+playerV.playsInline = true;
 playerV.source = {
-    src: ytid,
+    src: `https://youtube-nocookie.com${ytid}`,
     engine: {
-        youtube: {
+      youtube: {
         rel: 0,
         hl: 'fr',
-        fs: 0
-        }
+        fs: 0,
+        playsinline: 1,
+        origin: window.location.origin
+      }
     }
 };
 
